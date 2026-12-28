@@ -35,6 +35,10 @@ nav {
   list-style: none;
 }
 
+.list-links li {
+  margin: 16px 0 ;
+}
+
 .list-links a {
   color: var(--text-secundary-color);
   text-decoration: none;
