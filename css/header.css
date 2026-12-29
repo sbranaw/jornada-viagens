@@ -98,7 +98,7 @@ nav ul {
   }
 
   .navigation-menu a:hover {
-    color: aliceblue;
+    color: var(--primary-color);
   }
 }
 
