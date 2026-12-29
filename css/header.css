@@ -81,7 +81,6 @@ nav ul {
 }
 
 @media screen and (min-width: 1024px) {
-
   header {
     padding: 38px 120px;
   }
@@ -99,7 +98,7 @@ nav ul {
   }
 
   .navigation-menu a:hover {
-    color: var(--primary-color)
+    color: var(--primary-color);
   }
 }
 
