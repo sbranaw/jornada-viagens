@@ -1,11 +1,10 @@
 header {
-  background-color: var(--background-tertiary-color);
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-start;
+  justify-content: space-between; 
+  align-items: center;            
   padding: 38px 48px;
-  position: relative;
+  position: relative;             
+  background-color: var(--background-tertiary-color);
 }
 
 .logo {
@@ -14,19 +13,33 @@ header {
   height: 64px;
 }
 
-.img-mobile-tablet {
-  display: block;
-}
-
 .img-desktop {
   display: none;
 }
 
-.navigation-menu {
-  margin-top: 25px;
+.menu-container label {
+  display: block;
+  cursor: pointer;
 }
 
-input[type="checkbox"]:checked ~ nav {
+.menu-container nav {
+  display: none;
+}
+
+/* Esconde o checkbox visualmente, mas mantém o foco pelo teclado */
+#menu {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Contorno no ícone quando o menu recebe foco pelo teclado */
+#menu:focus-visible + label img {
+  outline: 2px solid var(--text-secundary-color);
+  outline-offset: 4px;
+}
+
+.menu-container input:checked ~ nav {
   display: block;
   position: absolute;
   top: 100%;
@@ -35,12 +48,12 @@ input[type="checkbox"]:checked ~ nav {
   background-color: var(--background-tertiary-color);
 }
 
-nav {
-  display: none;
-}
-
 .list-links {
   list-style: none;
+}
+
+.menu-container .list-links {
+  padding-left: 48px;
 }
 
 .list-links li {
@@ -54,29 +67,27 @@ nav {
   font-size: 24px;
 }
 
-nav ul {
-  padding-left: 48px;
-}
-
 @media screen and (min-width: 768px) {
-  .navigation-menu {
-    margin-top: 0;
-    width: 467px;
-  }
-
-  .navigation-menu label {
+  #menu,
+  .menu-container label {
     display: none;
   }
 
-  .navigation-menu nav {
+  .menu-container nav,
+  .menu-container input:checked ~ nav {
     display: block;
+    position: static;
+    width: auto;
   }
 
-  .navigation-menu ul {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .menu-container .list-links {
+    display: flex; 
+    gap: 48px;
     padding: 0;
+  }
+
+  .list-links li {
+    margin: 0;
   }
 }
 
@@ -87,17 +98,17 @@ nav ul {
 
   .logo {
     width: 260px;
-    height: 64px;
   }
 
   .img-desktop {
     display: block;
   }
+
   .img-mobile-tablet {
     display: none;
   }
 
-  .navigation-menu a:hover {
+  .list-links a:hover {
     color: var(--primary-color);
   }
 }
