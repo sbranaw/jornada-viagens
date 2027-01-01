@@ -46,8 +46,27 @@ body {
   margin: 16px auto 32px;
 }
 
+.button {
+  display: inline-block;
+  width: 288px;
+  height: 64px;
+  color: var(--text-secundary-color);
+  font-weight: var(--titles-weight);
+  font-size: 20px;
+  background-color: var(--secundary-color);
+  border-radius: 16px;
+  text-decoration: none;
+  line-height: 64px;
+}
+
 @media screen and (min-width: 768px) {
   .section-tittle h2 {
     font-size: 32px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .button:hover {
+    background-color: var(--primary-color);
   }
 }
